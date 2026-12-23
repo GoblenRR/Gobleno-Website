@@ -92,9 +92,10 @@ function buildVideoList(playlistData, statisticsById) {
     const url = videoId ? `https://www.youtube.com/watch?v=${videoId}` : "#";
     const viewCount = statisticsById[videoId]?.viewCount || "0";
     const duration = statisticsById[videoId]?.duration || "";
+    const publishedAt = item.contentDetails?.videoPublishedAt || snippet.publishedAt || "";
     const liveBroadcastContent = snippet.liveBroadcastContent || "none";
 
-    return { title, url, thumbnail, viewCount, duration, videoId, liveBroadcastContent };
+    return { title, url, thumbnail, viewCount, duration, publishedAt, videoId, liveBroadcastContent };
   }).filter((video) =>
     video.thumbnail &&
     video.url &&
@@ -519,7 +520,7 @@ async function handleVideosRequest(request, env) {
   for (let pageIndex = 0; pageIndex < MAX_PAGES; pageIndex += 1) {
     const tokenQuery = nextPageToken ? `&pageToken=${encodeURIComponent(nextPageToken)}` : "";
     const playlistData = await fetchJson(
-      `${YOUTUBE_API_BASE}/playlistItems?part=snippet&playlistId=${uploadsPlaylistId}&maxResults=${PAGE_SIZE}${tokenQuery}&key=${env.YOUTUBE_API_KEY}`
+      `${YOUTUBE_API_BASE}/playlistItems?part=snippet,contentDetails&playlistId=${uploadsPlaylistId}&maxResults=${PAGE_SIZE}${tokenQuery}&key=${env.YOUTUBE_API_KEY}`
     );
 
     allItems.push(...(playlistData.items || []));
