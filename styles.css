@@ -1693,8 +1693,16 @@ body.play-startup-intro .app-shell {
 }
 
 .video-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
   font-size: 0.84rem;
   color: #7b624f;
+}
+
+.video-card__date {
+  text-align: right;
 }
 
 @keyframes startupFade {

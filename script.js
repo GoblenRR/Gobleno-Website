@@ -852,6 +852,25 @@
     });
   };
 
+  const relativeVideoDate = (publishedAt) => {
+    const timestamp = Date.parse(publishedAt);
+    if (!Number.isFinite(timestamp)) return "";
+
+    const elapsed = Math.max(0, Date.now() - timestamp);
+    const days = Math.floor(elapsed / 86400000);
+    const formatter = new Intl.RelativeTimeFormat("en", { numeric: "always" });
+
+    if (days >= 365) return formatter.format(-Math.floor(days / 365), "year");
+    if (days >= 30) return formatter.format(-Math.floor(days / 30), "month");
+    if (days >= 1) return formatter.format(-days, "day");
+
+    const hours = Math.floor(elapsed / 3600000);
+    if (hours >= 1) return formatter.format(-hours, "hour");
+
+    const minutes = Math.floor(elapsed / 60000);
+    return minutes >= 1 ? formatter.format(-minutes, "minute") : "Just now";
+  };
+
   const renderVideos = (videos) => {
     if (!videosBoard || !videosStatus) return;
 
@@ -868,7 +887,10 @@
           <img src="${escapeHtml(video.thumbnail)}" alt="${escapeHtml(video.title)} thumbnail" loading="lazy">
         </span>
         <span class="video-card__title">${escapeHtml(video.title)}</span>
-        <span class="video-card__meta">${escapeHtml(Number(video.viewCount || 0).toLocaleString())} views</span>
+        <span class="video-card__meta">
+          <span>${escapeHtml(Number(video.viewCount || 0).toLocaleString())} views</span>
+          <time class="video-card__date" datetime="${escapeHtml(video.publishedAt || "")}">${escapeHtml(relativeVideoDate(video.publishedAt))}</time>
+        </span>
       </a>
     `).join("");
     enhanceImages(videosBoard);

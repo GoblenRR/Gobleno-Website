@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gobleno</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="styles.css?v=20260426-01">
+  <link rel="stylesheet" href="styles.css?v=20261223-01">
   <!-- Cloudflare Web Analytics -->
   <script
     defer
@@ -13,7 +13,7 @@
     data-cf-beacon='{"token":"49d5712aa2464770892adfdadf1d8731"}'
   ></script>
   <!-- End Cloudflare Web Analytics -->
-  <script src="script.js?v=20260426-01" defer></script>
+  <script src="script.js?v=20261223-01" defer></script>
 </head>
 <body class="page-shell">
   <div class="bg-shape bg-shape-one"></div>
@@ -206,14 +206,14 @@
           </div>
 
           <div class="work-categories" aria-label="My Work categories">
-            <section class="work-category-group" aria-label="Music category">
-              <button class="work-category-card" type="button" data-work-section-trigger="music">
-                <h3 class="work-category-card__title">Music</h3>
-              </button>
-            </section>
             <section class="work-category-group" aria-label="Videos category">
               <button class="work-category-card" type="button" data-work-section-trigger="videos">
                 <h3 class="work-category-card__title">Videos</h3>
+              </button>
+            </section>
+            <section class="work-category-group" aria-label="Music category">
+              <button class="work-category-card" type="button" data-work-section-trigger="music">
+                <h3 class="work-category-card__title">Music</h3>
               </button>
             </section>
             <section class="work-category-group" aria-label="UI category">
@@ -234,14 +234,14 @@
           </div>
 
           <div class="work-section-panels">
-            <section class="work-section-panel" data-work-section-panel="music" hidden aria-hidden="true">
-              <div class="work-content-board" data-work-content-board="music">
-                <p class="work-content-status work-empty-state" data-work-content-status="music">this section is empty</p>
-              </div>
-            </section>
             <section class="work-section-panel" data-work-section-panel="videos" hidden aria-hidden="true">
               <div class="videos-board" data-videos-board>
                 <p class="videos-status" data-videos-status>Loading videos...</p>
+              </div>
+            </section>
+            <section class="work-section-panel" data-work-section-panel="music" hidden aria-hidden="true">
+              <div class="work-content-board" data-work-content-board="music">
+                <p class="work-content-status work-empty-state" data-work-content-status="music">this section is empty</p>
               </div>
             </section>
             <section class="work-section-panel" data-work-section-panel="ui" hidden aria-hidden="true">
